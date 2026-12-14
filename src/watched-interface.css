@@ -296,3 +296,75 @@ body:after{content:"";position:fixed;left:0;right:0;top:-35vh;height:24vh;z-inde
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
   body:after{display:none!important}
 }
+
+
+/* Legacy workspace surfaces: collapse the older light-page exceptions into the same orbital material. */
+.app :is([class*="Card"],[class*="card"],[class*="Panel"],[class*="panel"],[class*="Popover"],[class*="popover"],[class*="Menu"],[class*="menu"],[class*="Drawer"],[class*="drawer"],[class*="Modal"],[class*="modal"]):not(.hubCommandHero):not(.commandBack):not(.drawerback):not(.modalback){
+  background-color:var(--orb-surface)!important;border-color:var(--orb-line)!important;color:var(--orb-text)!important;box-shadow:none!important
+}
+.app .moverow,.app .notification,.app .alertintro,.app .ruleicon,.app .filterPanel,.app .popoverList button,.app .clearPopover,
+.app .profileRow>button:first-child,.app .profileRow>button:last-child,.app .condition select,.app .condition input,.app .dangerIcon,
+.app .loadMore,.app .questGoalControl select,.app .questTabs button,.app .questAction,.app .questRouteStep,.app .questCheck,
+.app .questStepStatus,.app .questSkillMini div,.app .questNotice,.app .questUnlockGrid article,.app .loadoutHero,
+.app .loadoutStatsInput,.app .loadoutPlannerPanel,.app .loadoutStatInputs label,.app .loadoutItemExclusions,
+.app .loadoutQuestChecks label,.app .loadoutLockPanel label,.app .loadoutBuildMessage,.app .gearSlot,.app .gearPlus,
+.app .statTile,.app .upgradePathSummary span,.app .upgradePathStep,.app .upgradePathNumber,.app .loadoutPicker,
+.app .jhaHero,.app .jhaStatGrid article,.app .jhaChartCard,.app .jhaFilters,.app .jhaTableCard,.app .jhaRuneCard,
+.app .jhaSearch,.app .jhaRuneExplain,.app .jhaTableScroll th,.app .jhaItemIdentity img,.app .quickToolsLauncher,
+.app .quickToolsPopover,.app .manualAccountStats,.app .manualAccountGrid input,.app .manualAccountMessage,
+.app .knowledgeSavedBar,.app .loadoutLockPanel,.app .dataControlError,.app .commandSection,
+.app .commandQuickGrid button,.app .commandStatusGrid>div,.app .questProgressCard,.app .questMainCard,.app .questSideCard,
+.app .questProgressTrack,.app .cs-hero,.app .cs-tabs,.app .cs-alt-tabs,.app .cs-target-panel,.app .cs-loadout-panel,
+.app .cs-results-panel,.app .cs-optimizer-panel{
+  background:var(--orb-surface)!important;border-color:var(--orb-line)!important;color:var(--orb-text)!important;
+  border-radius:2px!important;box-shadow:none!important
+}
+.app .loadoutPage,.app .questPathwayPage,.app .justHighAlchPage{background:transparent!important;color:var(--orb-text)!important}
+.app .questProgressTrack,.app .questStepStatus,.app .questSkillMini div,.app .loadoutStatInputs label,.app .loadoutItemExclusions,
+.app .loadoutQuestChecks label,.app .loadoutBuildMessage,.app .gearPlus,.app .statTile,.app .upgradePathNumber,
+.app .jhaRuneExplain,.app .manualAccountMessage,.app .knowledgeSavedBar,.app .commandStatusGrid>div{
+  background:var(--orb-surface-2)!important
+}
+.app .questTabs button.active,.app .questAction:hover,.app .quickToolsLauncher.active,.app .dashboardWorkspaceTabs button.active,
+.app .commandQuickGrid button:hover,.app .extrasMenu.toolsMenu button:hover,.app .mobileMoreGroup button.active{
+  background:var(--orb-accent-wash)!important;border-color:var(--orb-accent)!important;color:var(--orb-accent-strong)!important
+}
+.app .questStepStatus.done,.app .cs-ok,.app .cs-account-badge{background:rgba(123,198,162,.10)!important;color:var(--orb-positive)!important;border-color:rgba(123,198,162,.28)!important}
+.app .loadoutBuildMessage.success{background:rgba(123,198,162,.08)!important;border-color:rgba(123,198,162,.25)!important}
+.app .loadoutBuildMessage,.app .dataControlError{color:var(--orb-text)!important}
+.app .jhaHero,.app .loadoutHero,.app .questProgressCard,.app .questMainCard,.app .questSideCard,.app .cs-hero{
+  background:linear-gradient(115deg,rgba(224,161,90,.055),transparent 58%),var(--orb-surface)!important
+}
+.app .questProgressRing{filter:saturate(.75)}
+.app .questProgressRing:after{background:var(--orb-surface)!important}
+.app .commandCentreHero{background:linear-gradient(115deg,rgba(224,161,90,.055),transparent 58%),var(--orb-surface)!important;border:1px solid var(--orb-line-strong)!important;border-radius:2px!important}
+.app .ruleicon,.app .terminalOverviewIcon,.app .jhaRuneCard,.app .loadoutGearIcon{border-radius:2px!important}
+.app .sourceDot.partial,.app .dataSourceDot.partial{background:var(--orb-warning)!important}
+.app .sourceDot.warn,.app .dataSourceDot.error{background:var(--orb-negative)!important}
+.app .sourceDot,.app .dataSourceDot{box-shadow:none!important}
+.app .questScenery:after{opacity:.08}
+.app .questRouteStep.isDone,.app .questRouteStep.isGoal{background:var(--orb-surface-2)!important}
+.app .questStepStatus.done{color:var(--orb-positive)!important}
+.app .jhaTableScroll th{background:var(--orb-surface-2)!important;color:var(--orb-muted)!important}
+.app .jhaTableScroll td,.app .jhaTableScroll th{border-color:var(--orb-line)!important}
+.app .jhaTableScroll tbody tr:hover,.app .jhaTableScroll tbody tr.selected{background:var(--orb-accent-wash)!important}
+.app .jhaStatGrid article,.app .jhaChartCard,.app .jhaFilters,.app .jhaTableCard,.app .jhaRuneCard{color:var(--orb-text)!important}
+.app .manualAccountStats,.app .manualAccountMessage,.app .cs-account-badge{border-color:var(--orb-line)!important}
+.app .manualAccountGrid input,.app .jhaFilters input:not([type=checkbox]),.app .jhaSearch,.app .loadoutPage input,.app .loadoutPage select{
+  background:var(--orb-surface-2)!important;color:var(--orb-text)!important;border-color:var(--orb-line-strong)!important
+}
+.app .questProgressCard,.app .questMainCard,.app .questSideCard,.app .loadoutPlannerPanel,.app .loadoutPicker,.app .jhaTableCard{color:var(--orb-text)!important}
+.app .questTabs{background:var(--orb-surface)!important;border-color:var(--orb-line)!important;box-shadow:none!important}
+.app .commandQuickGrid button,.app .commandStatusGrid>div,.app .commandSection{color:var(--orb-text)!important}
+.app .commandQuickGrid button:hover,.app .commandSection:hover{border-color:var(--orb-accent)!important}
+.app .cs-tabs button.active,.app .cs-alt-tabs button.active{background:var(--orb-accent-wash)!important;border-color:var(--orb-accent)!important;color:var(--orb-accent)!important}
+.app .cs-primary,.app .cs-command-build{background:var(--orb-accent)!important;color:#15100a!important;border-color:var(--orb-accent)!important}
+.app .cs-primary:hover,.app .cs-command-build:hover{background:var(--orb-accent-strong)!important;color:#15100a!important}
+.app .moverow:hover,.app .notification:hover,.app .popoverList button:hover,.app .profileRow>button:first-child:hover,.app .dangerIcon:hover{
+  background:var(--orb-accent-wash)!important;color:var(--orb-text)!important
+}
+.app .notificationPopover,.app .popoverHead,.app .popoverList,.app .popoverList button,.app .clearPopover{border-color:var(--orb-line)!important}
+.app .ruleicon{color:var(--orb-accent)!important}
+.app .filterPanel{background:var(--orb-surface)!important}
+.app .filterHeader small,.app .mname small,.app .notification small,.app .alertintro p{color:var(--orb-muted)!important}
+.app .questStepStatus.done,.app .cs-ok{font-family:var(--orb-font-mono)!important}
