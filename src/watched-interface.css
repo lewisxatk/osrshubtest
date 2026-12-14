@@ -376,3 +376,159 @@ body:after{content:"";position:fixed;left:0;right:0;top:-35vh;height:24vh;z-inde
   background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
   background-position:top left,top left,top right,top right,bottom left,bottom left,bottom right,bottom right;background-repeat:no-repeat
 }
+
+
+/* -------------------------------------------------------------------------
+   Global consistency pass: every workspace inherits the same orbital tokens.
+   These aliases intentionally override legacy light-theme fallbacks.
+   ------------------------------------------------------------------------- */
+html[data-theme="orbital"]{
+  color-scheme:dark;
+  --bg:var(--orb-bg);--background:var(--orb-bg);--foreground:var(--orb-text);
+  --surface:var(--orb-surface);--surface2:var(--orb-surface-2);--surface-muted:var(--orb-surface-2);
+  --panel:var(--orb-surface);--panel2:var(--orb-surface-2);--soft:var(--orb-surface-2);
+  --text:var(--orb-text);--muted:var(--orb-muted);--muted-foreground:var(--orb-muted);
+  --border:var(--orb-line);--line:var(--orb-line);--accent:var(--orb-accent);
+  --hub-bg:var(--orb-bg);--hub-panel:var(--orb-surface);--hub-panel-strong:var(--orb-surface);
+  --hub-panel-soft:var(--orb-surface-2);--hub-text:var(--orb-text);--hub-muted:var(--orb-muted);
+  --hub-line:var(--orb-line);--hub-accent:var(--orb-accent);--hub-accent-2:var(--orb-accent-strong);
+  --oh-bg:var(--orb-bg);--oh-surface:var(--orb-surface);--oh-surface2:var(--orb-surface-2);
+  --oh-text:var(--orb-text);--oh-muted:var(--orb-muted);--oh-line:var(--orb-line);
+  --oh-accent:var(--orb-accent);--oh-accent2:var(--orb-accent-strong);
+  --oh-positive:var(--orb-positive);--oh-negative:var(--orb-negative);--oh-shadow:none;--oh-glow:var(--orb-accent-wash);
+}
+html[data-theme="orbital"] body,html[data-theme="orbital"] #root,html[data-theme="orbital"] .app,
+html[data-theme="orbital"] main,html[data-theme="orbital"] .pageIntro,html[data-theme="orbital"] .hero,
+html[data-theme="orbital"] .dashboardWorkspace,html[data-theme="orbital"] .hubCommandPage,
+html[data-theme="orbital"] .loadoutPage,html[data-theme="orbital"] .questPathwayPage,
+html[data-theme="orbital"] .justHighAlchPage{
+  background-color:var(--orb-bg)!important;color:var(--orb-text)!important
+}
+html[data-theme="orbital"] .combat-studio,html[data-theme="orbital"] .combat-studio *{
+  --cs-accent:var(--orb-accent);--cs-bg:var(--orb-surface);--cs-bg2:var(--orb-surface-2);
+  --cs-line:var(--orb-line-strong);--cs-text:var(--orb-text);--cs-muted:var(--orb-muted);
+  color-scheme:dark
+}
+html[data-theme="orbital"] .loadoutPage{
+  --lo-accent:var(--orb-accent);--lo-ink:var(--orb-text);--lo-muted:var(--orb-muted);
+  --lo-border:var(--orb-line);--lo-panel:var(--orb-surface);--lo-soft:var(--orb-surface-2);
+  background:var(--orb-surface)!important;color:var(--orb-text)!important;border-color:var(--orb-line)!important
+}
+html[data-theme="orbital"] .questPathwayPage{
+  --qp-accent:var(--orb-accent);--qp-accent2:var(--orb-accent-strong);
+  --qp-ink:var(--orb-text);--qp-muted:var(--orb-muted);--qp-border:var(--orb-line)
+}
+html[data-theme="orbital"] .justHighAlchPage{
+  --surface:var(--orb-surface);--surface2:var(--orb-surface-2);--border:var(--orb-line);
+  --text:var(--orb-text);--muted:var(--orb-muted);--accent:var(--orb-accent)
+}
+html[data-theme="orbital"] .tradingTerminal.terminalDesk,
+html[data-theme="orbital"] .tradingTerminal.terminalTheme-void,
+html[data-theme="orbital"] .tradingTerminal.terminalTheme-graphite,
+html[data-theme="orbital"] .tradingTerminal.terminalTheme-light{
+  --td-bg:var(--orb-bg);--td-panel:var(--orb-surface);--td-panel2:var(--orb-surface-2);
+  --td-border:var(--orb-line);--td-text:var(--orb-text);--td-muted:var(--orb-muted);
+  --td-accent:var(--orb-accent);--td-buy:var(--orb-positive);--td-sell:var(--orb-negative);
+  color-scheme:dark;background:var(--orb-bg)!important;color:var(--orb-text)!important
+}
+html[data-theme="orbital"] .terminalTheme-light{color-scheme:dark!important}
+html[data-theme="orbital"] .pageIntro,html[data-theme="orbital"] .hero,
+html[data-theme="orbital"] .sectionhead,html[data-theme="orbital"] .workspaceHeader,
+html[data-theme="orbital"] .dashboardHeader,html[data-theme="orbital"] .hubPageHeader{
+  color:var(--orb-text)!important
+}
+/* Prevent any legacy white card, modal or inline panel from escaping the theme. */
+html[data-theme="orbital"] .app :is(.panel,.card,.stat,.filterPanel,.columnMenu,.profileMenu,.drawer,.modal,
+.notificationPopover,.globalResults,.suggest,.extrasMenu,.quickToolsPopover,.commandPalette,.td-custom-profile-select,
+.td-watch-suggestions,.cs-target-results,.cs-exclude-options,.cs-item-detail,.loadoutPicker,.loadoutModal,
+.questModal,.jhaModal,.accountModal,.accountSaved,.accountProvider,.accountTabs,.accountSaved,.emptybox,.emptyState,
+.emptyStateCard,.emptyPanel,.noResults,.no-results,.loadingPanel,.loadingState,.skeleton){
+  background-color:var(--orb-surface)!important;color:var(--orb-text)!important;border-color:var(--orb-line)!important;
+  box-shadow:none!important
+}
+html[data-theme="orbital"] .app :is(input,select,textarea,.search,.globalSearch,.condition input,.condition select,
+.profileSave input,.moverFilters input,.modal input,.modal select,.accountProvider,.accountTabs){
+  color:var(--orb-text)!important;background-color:var(--orb-surface-2)!important;border-color:var(--orb-line-strong)!important;
+  color-scheme:dark
+}
+html[data-theme="orbital"] .app :is(input,select,textarea)::placeholder{color:var(--orb-dim)!important;opacity:1}
+html[data-theme="orbital"] .app :is(.empty,.emptybox,.emptyState,.emptyStateCard,.emptyPanel,.noResults,.no-results,
+.filterEmpty,.profileEmpty,.popoverEmpty,.chartloading,.loadingPanel,.loadingState){
+  color:var(--orb-muted)!important;border-color:var(--orb-line)!important
+}
+html[data-theme="orbital"] .app :is(.emptybox,.emptyState,.emptyStateCard,.emptyPanel,.noResults,.no-results,.filterEmpty){
+  background:rgba(17,20,24,.55)!important;border-style:dashed!important
+}
+html[data-theme="orbital"] .app :is(.skeleton,.skeleton *,.shimmer,.loadingSkeleton){
+  background-color:var(--orb-surface-2)!important
+}
+html[data-theme="orbital"] .app :is(.modalback,.drawerback,.commandBack,.cs-item-overlay){background:rgba(0,0,0,.78)!important}
+html[data-theme="orbital"] .app :is(.pageIntro,.hero,.sectionhead) p,
+html[data-theme="orbital"] .app :is(.muted,.subtle,.hint,.helperText,.helper-text,.description,.emptybox p){color:var(--orb-muted)!important}
+html[data-theme="orbital"] .app :is(hr,.divider,.sectionDivider,.separator){border-color:var(--orb-line)!important;background-color:var(--orb-line)!important}
+html[data-theme="orbital"] .app :is(.progressTrack,.progress-track,.meterTrack,.meter-track,.barTrack,.bar-track){
+  background:var(--orb-surface-3)!important;border:1px solid var(--orb-line)!important
+}
+html[data-theme="orbital"] .app :is(.progressFill,.progress-fill,.meterFill,.meter-fill,.barFill,.bar-fill){
+  background:var(--orb-accent)!important
+}
+/* The same bracket language is applied to every clickable control, including
+   controls buried in secondary workspaces and popovers. */
+html[data-theme="orbital"] .app button:not(.recharts-wrapper button){
+  border-radius:2px!important;font-family:var(--orb-font-mono)!important;
+  transition:color .18s ease,border-color .18s ease,background-color .18s ease,transform .18s var(--orb-ease)!important
+}
+html[data-theme="orbital"] .app button:not(.primary):not(.hubActionPrimary):not(.cs-primary):not(.td-create-alert-btn):not(.mobileQuickCalcFab):not(.recharts-wrapper button){
+  border-color:var(--orb-line-strong)
+}
+html[data-theme="orbital"] .app button:not(:disabled):hover{
+  border-color:var(--orb-accent)!important
+}
+html[data-theme="orbital"] .app button:focus-visible,
+html[data-theme="orbital"] .app a:focus-visible,
+html[data-theme="orbital"] .app input:focus-visible,
+html[data-theme="orbital"] .app select:focus-visible,
+html[data-theme="orbital"] .app textarea:focus-visible{
+  outline:1px solid var(--orb-accent)!important;outline-offset:3px!important
+}
+/* Lightweight native motion: no animation package, API, image payload or licence
+   dependency. Kept subtle and disabled for reduced-motion preferences. */
+html[data-theme="orbital"] .app button:not(:disabled):not(.mobileQuickCalcFab):not(.recharts-wrapper button){
+  position:relative;isolation:isolate;overflow:hidden
+}
+html[data-theme="orbital"] .app button:not(:disabled):not(.mobileQuickCalcFab):not(.recharts-wrapper button)::after{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-125%;width:55%;
+  background:linear-gradient(100deg,transparent,rgba(224,161,90,.13),transparent);
+  transform:skewX(-18deg);pointer-events:none
+}
+html[data-theme="orbital"] .app button:not(:disabled):hover::after{
+  animation:orbitalButtonSweep .65s var(--orb-ease) both
+}
+html[data-theme="orbital"] .app :is(.tablewrap,.lm-table-wrap,.td-table-scroll,.chartbox,.td-chart-panel,.td-watch-panel,
+.td-market-table-panel,.cs-panel,.jhaChartCard,.jhaTableCard){
+  position:relative
+}
+html[data-theme="orbital"] .app :is(.tablewrap,.lm-table-wrap,.td-table-scroll,.chartbox,.td-chart-panel,.td-watch-panel,
+.td-market-table-panel,.cs-panel,.jhaChartCard,.jhaTableCard)::before{
+  content:"";position:absolute;top:7px;right:8px;width:5px;height:5px;border:1px solid var(--orb-accent);
+  opacity:.55;pointer-events:none;z-index:2
+}
+html[data-theme="orbital"] .app :is(.loading,.is-loading,.loadingState,.loadingPanel,.chartloading) .spinner,
+html[data-theme="orbital"] .app :is(.spinner,.loadingSpinner,.loading-spinner){
+  border-color:var(--orb-line-strong)!important;border-top-color:var(--orb-accent)!important
+}
+html[data-theme="orbital"] .app :is(.status,.hubLiveDot,.td-live-dot,.dot,.ndot)::selection{background:transparent}
+@keyframes orbitalButtonSweep{from{left:-125%}to{left:160%}}
+@keyframes orbitalDataArrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbitalLoadingSweep{0%{background-position:-180% 0}100%{background-position:180% 0}}
+html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button,.popoverList button,.extrasMenu button,
+.moverow,.notification,.td-watch-row,.td-market-table tbody tr,.cs-gear-row,.questRouteStep,.loadoutPicker button){
+  animation:orbitalDataArrival .22s var(--orb-ease) both
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme="orbital"] .app button::after{display:none!important}
+  html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button,.popoverList button,.extrasMenu button,
+  .moverow,.notification,.td-watch-row,.td-market-table tbody tr,.cs-gear-row,.questRouteStep,.loadoutPicker button){
+    animation:none!important
+  }
+}
