@@ -51,7 +51,7 @@ test("mobile navigation keeps the original five primary tabs and places Watchlis
  assert.match(primary,/<span>Market<\/span>/);
  assert.match(primary,/<span>Trading<\/span>/);
  assert.match(primary,/<span>Account<\/span>/);
- assert.match(primary,/<span>More<\/span>/);
+ assert.match(primary,/<span>Menu<\/span>/);
  assert.match(nav,/\["watch","Watchlists"\]/);
  assert.doesNotMatch(primary,/<span>Watch<\/span>/);
 });

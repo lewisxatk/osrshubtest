@@ -18,12 +18,16 @@ test("Trading Terminal has independent persistent Custom Scanner profiles", () =
   assert.ok(app.includes('"osrshub-terminal-profiles"'));
 });
 
-test("Frost and Opera themes are selectable and have their own full theme tokens", () => {
-  assert.ok(app.includes('frost:"Aurora Frost"'));
-  assert.ok(app.includes('opera:"Opera Red"'));
-  assert.ok(app.includes('"frost","dark","comfort","aurora","void","opera"'));
-  assert.ok(styles.includes('html[data-theme="frost"]'));
-  assert.ok(styles.includes('html[data-theme="opera"]'));
+test("Ember redesign locks the app to one dark theme and loads the new design layer", () => {
+  assert.ok(app.includes('useState("orbital")'));
+  assert.ok(app.includes('import "./watched-interface.css"'));
+  assert.ok(!app.includes("<ThemePicker theme={theme}"));
+  const ember = readFileSync(new URL("../src/watched-interface.css", import.meta.url), "utf8");
+  assert.ok(ember.includes("--ember-orange:#ff8a24"));
+  assert.ok(ember.includes("--orb-accent:var(--ember-orange)"));
+  assert.ok(ember.includes("Space Grotesk"));
+  assert.ok(ember.includes("IBM Plex Mono"));
+  assert.ok(ember.includes("prefers-reduced-motion"));
 });
 
 test("Watchlist price movement feedback is more visible and respects reduced motion", () => {
@@ -38,24 +42,8 @@ test("Mobile terminal scanner tabs and bottom navigation have bounded sticky/fix
 });
 
 
-test("R51 theme repair forces readable Terminal surfaces and high-contrast Paper profit values", () => {
-  assert.ok(styles.includes('html[data-theme="frost"] .tradingTerminal :is('));
-  assert.ok(styles.includes('html[data-theme="opera"] .tradingTerminal :is('));
-  assert.ok(styles.includes('html[data-theme="light"] .tradingTerminal .green'));
-  assert.ok(styles.includes('color:#087447!important'));
-});
 
-
-test("R52 adds persistent buy/sell graph colour controls and resets to theme defaults", () => {
-  assert.ok(app.includes('aria-label="Buy line colour"'));
-  assert.ok(app.includes('aria-label="Sell line colour"'));
-  assert.ok(app.includes('osrshub-terminal-buy-color'));
-  assert.ok(app.includes('osrshub-terminal-sell-color'));
-  assert.ok(app.includes('Reset colours'));
-  assert.ok(styles.includes('html[data-theme="frost"] .app :is('));
-  assert.ok(styles.includes('html[data-theme="opera"] .app :is('));
-});
-
+// Legacy multi-theme assertions were retired by the single-theme Ember redesign.
 
 test("R53 includes accessible, reduced-motion-aware visual effects", () => {
   assert.ok(styles.includes("@keyframes ohFadeUp"));
