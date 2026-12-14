@@ -285,7 +285,7 @@ button{ -webkit-tap-highlight-color:transparent }
 .app .hubActionSecondary{background:#142023!important;color:#d7e0d8!important;border:1px solid #34484a!important}
 .app .hubActionSecondary:hover{border-color:#8b7048!important;color:#fff!important}
 .app .hubHeroOrb{
-  position:relative;justify-self:center;align-self:center;width:min(240px,22vw);height:min(240px,22vw);
+  position:relative;top:auto!important;right:auto!important;transform:none!important;justify-self:center;align-self:center;width:min(240px,22vw);height:min(240px,22vw);
   display:grid;place-items:center;border:1px solid rgba(228,179,108,.35)!important;border-radius:50%!important;
   background:radial-gradient(circle,rgba(228,179,108,.12) 0 2%,rgba(228,179,108,.025) 2.5% 35%,transparent 36%),repeating-radial-gradient(circle,transparent 0 28px,rgba(187,205,190,.13) 29px 30px)!important;
   box-shadow:0 0 0 16px rgba(228,179,108,.025),0 0 0 38px rgba(228,179,108,.018),inset 0 0 45px rgba(228,179,108,.08)!important;
@@ -626,7 +626,7 @@ button{ -webkit-tap-highlight-color:transparent }
   .app .hubHeroCopy p{max-width:360px;font-size:11px!important}
   .app .hubHeroActions{gap:7px;margin-top:18px}
   .app .hubActionPrimary,.app .hubActionSecondary{min-height:39px;padding:0 10px!important;font-size:8px!important}
-  .app .hubHeroOrb{position:absolute;right:-62px;top:18px;width:176px;height:176px;opacity:.26;pointer-events:none}
+  .app .hubHeroOrb{position:absolute;right:-62px;top:18px;transform:none!important;width:176px;height:176px;opacity:.26;pointer-events:none}
   .app .hubHeroMeta{left:18px;right:18px;font-size:7px!important}
   .app .hubMetricRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .app .hubMetric{padding:11px!important}
@@ -684,6 +684,38 @@ button{ -webkit-tap-highlight-color:transparent }
   .app .mobileMoreHeader>button{color:#e6eee6!important;background:#182528!important;border:1px solid #3a4a4d!important}
   .app .mobileQuickCalcFab{right:16px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
 }
+
+/* Lazy-loaded Combat Studio CSS uses its own component root; keep the rebuild tokens authoritative there too. */
+.app .combat-studio .cs-hero,.app .combat-studio .cs-panel,.app .combat-studio .cs-account,
+.app .combat-studio .cs-controls,.app .combat-studio .cs-tabs,.app .combat-studio .cs-import,
+.app .combat-studio .cs-card,.app .combat-studio .cs-section{
+  color:var(--oh-text)!important;background:#111b1e!important;border:1px solid #34474a!important;
+  border-radius:3px!important;box-shadow:none!important;
+}
+.app .combat-studio .cs-intro h1,.app .combat-studio .cs-panel h2,.app .combat-studio .cs-panel h3{
+  color:#edf1e9!important;font-family:"Space Grotesk",var(--oh-sans)!important;letter-spacing:-.04em!important;
+}
+.app .combat-studio .cs-panel :is(input,select,textarea),.app .combat-studio .cs-controls :is(input,select,textarea),
+.app .combat-studio .cs-import :is(input,select,textarea){
+  color:#e9eee7!important;background:#0a1315!important;border:1px solid #34484a!important;border-radius:3px!important;
+}
+.app .combat-studio .cs-tabs button{
+  color:#9aa9a1!important;background:#101a1c!important;border:1px solid #2c3f42!important;border-radius:2px!important;
+}
+.app .combat-studio .cs-tabs button.active{
+  color:#f1d3a3!important;background:#29231b!important;border-color:#725739!important;
+}
+.app .combat-studio .cs-primary{color:#17130d!important;background:var(--oh-amber)!important;border:1px solid var(--oh-amber-bright)!important;border-radius:3px!important}
+.app .combat-studio .cs-secondary{color:#dce6dd!important;background:#172528!important;border:1px solid #3b4e50!important;border-radius:3px!important}
+.app .combat-studio .cs-hero:after{opacity:.08!important}
+.app .combat-studio .cs-upgrade,.app .combat-studio .cs-stat,.app .combat-studio .cs-result,
+.app .combat-studio .cs-loadout-slot,.app .combat-studio .cs-summary-card{
+  background:#142023!important;border-color:#304447!important;color:#dce6dd!important;border-radius:3px!important;
+}
+.app .combat-studio .cs-table-wrap,.app .combat-studio table{background:#0e1719!important;color:#dce6dd!important}
+.app .combat-studio th{background:#121e20!important;color:#9eaea5!important}
+.app .combat-studio td{border-color:#293b3e!important}
+
 @media(prefers-reduced-motion:reduce){
   body:after,.app .hubOrbRing{animation:none!important}
   .app *{scroll-behavior:auto!important;transition:none!important}
