@@ -540,8 +540,8 @@ html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button
   animation:orbitalRadarSweep 26s linear infinite
 }
 .app .hubHeroAtmosphere:before{
-  content:"";position:absolute;right:calc(min(52vw,520px)*.18);top:calc(min(52vw,520px)*.18);
-  width:1px;height:min(52vw,520px)*.64;background:linear-gradient(transparent,rgba(224,161,90,.15),transparent);
+  content:"";position:absolute;right:clamp(40px,9.36vw,94px);top:clamp(40px,9.36vw,94px);
+  width:1px;height:min(33.28vw,333px);background:linear-gradient(transparent,rgba(224,161,90,.15),transparent);
   opacity:.5
 }
 @keyframes orbitalRadarSweep{to{transform:rotate(360deg)}}
