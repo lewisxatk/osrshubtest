@@ -23,7 +23,8 @@ test("Ember redesign locks the app to one dark theme and loads the new design la
   assert.ok(app.includes('import "./watched-interface.css"'));
   assert.ok(!app.includes("<ThemePicker theme={theme}"));
   const ember = readFileSync(new URL("../src/watched-interface.css", import.meta.url), "utf8");
-  assert.ok(ember.includes("--oh-accent:#ff8a24"));
+  assert.ok(ember.includes("--ember-orange:#ff8a24"));
+  assert.ok(ember.includes("--orb-accent:var(--ember-orange)"));
   assert.ok(ember.includes("Space Grotesk"));
   assert.ok(ember.includes("IBM Plex Mono"));
   assert.ok(ember.includes("prefers-reduced-motion"));
