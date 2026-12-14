@@ -496,13 +496,9 @@ html[data-theme="orbital"] .app textarea:focus-visible{
 html[data-theme="orbital"] .app button:not(:disabled):not(.mobileQuickCalcFab):not(.recharts-wrapper button){
   position:relative;isolation:isolate;overflow:hidden
 }
-html[data-theme="orbital"] .app button:not(:disabled):not(.mobileQuickCalcFab):not(.recharts-wrapper button)::after{
-  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-125%;width:55%;
-  background:linear-gradient(100deg,transparent,rgba(224,161,90,.13),transparent);
-  transform:skewX(-18deg);pointer-events:none
-}
-html[data-theme="orbital"] .app button:not(:disabled):hover::after{
-  animation:orbitalButtonSweep .65s var(--orb-ease) both
+html[data-theme="orbital"] .app button:not(:disabled):hover{
+  box-shadow:inset 0 -1px 0 var(--orb-accent),0 0 13px rgba(224,161,90,.055)!important;
+  animation:orbitalButtonSignal .55s var(--orb-ease) both
 }
 html[data-theme="orbital"] .app :is(.tablewrap,.lm-table-wrap,.td-table-scroll,.chartbox,.td-chart-panel,.td-watch-panel,
 .td-market-table-panel,.cs-panel,.jhaChartCard,.jhaTableCard){
@@ -518,7 +514,7 @@ html[data-theme="orbital"] .app :is(.spinner,.loadingSpinner,.loading-spinner){
   border-color:var(--orb-line-strong)!important;border-top-color:var(--orb-accent)!important
 }
 html[data-theme="orbital"] .app :is(.status,.hubLiveDot,.td-live-dot,.dot,.ndot)::selection{background:transparent}
-@keyframes orbitalButtonSweep{from{left:-125%}to{left:160%}}
+@keyframes orbitalButtonSignal{0%{border-color:var(--orb-line-strong)}55%{border-color:var(--orb-accent)}100%{border-color:var(--orb-line-strong)}}
 @keyframes orbitalDataArrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes orbitalLoadingSweep{0%{background-position:-180% 0}100%{background-position:180% 0}}
 html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button,.popoverList button,.extrasMenu button,
@@ -526,7 +522,6 @@ html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button
   animation:orbitalDataArrival .22s var(--orb-ease) both
 }
 @media(prefers-reduced-motion:reduce){
-  html[data-theme="orbital"] .app button::after{display:none!important}
   html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button,.popoverList button,.extrasMenu button,
   .moverow,.notification,.td-watch-row,.td-market-table tbody tr,.cs-gear-row,.questRouteStep,.loadoutPicker button){
     animation:none!important
