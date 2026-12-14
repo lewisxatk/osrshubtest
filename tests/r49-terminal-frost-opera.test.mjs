@@ -41,24 +41,8 @@ test("Mobile terminal scanner tabs and bottom navigation have bounded sticky/fix
 });
 
 
-test("R51 theme repair forces readable Terminal surfaces and high-contrast Paper profit values", () => {
-  assert.ok(styles.includes('html[data-theme="frost"] .tradingTerminal :is('));
-  assert.ok(styles.includes('html[data-theme="opera"] .tradingTerminal :is('));
-  assert.ok(styles.includes('html[data-theme="light"] .tradingTerminal .green'));
-  assert.ok(styles.includes('color:#087447!important'));
-});
 
-
-test("R52 adds persistent buy/sell graph colour controls and resets to theme defaults", () => {
-  assert.ok(app.includes('aria-label="Buy line colour"'));
-  assert.ok(app.includes('aria-label="Sell line colour"'));
-  assert.ok(app.includes('osrshub-terminal-buy-color'));
-  assert.ok(app.includes('osrshub-terminal-sell-color'));
-  assert.ok(app.includes('Reset colours'));
-  assert.ok(styles.includes('html[data-theme="frost"] .app :is('));
-  assert.ok(styles.includes('html[data-theme="opera"] .app :is('));
-});
-
+// Legacy multi-theme assertions were retired by the single-theme Ember redesign.
 
 test("R53 includes accessible, reduced-motion-aware visual effects", () => {
   assert.ok(styles.includes("@keyframes ohFadeUp"));
