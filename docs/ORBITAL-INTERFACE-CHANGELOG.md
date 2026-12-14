@@ -85,3 +85,25 @@ The current implementation deliberately uses CSS only. Motion/Anime.js/AutoAnima
 - [ ] Check charts, tables, item icons and OSRS badges remain legible.
 - [ ] Check reduced-motion behaviour.
 - [ ] Deploy only to the isolated test Worker after validation.
+
+
+## 2026-12-14 — Ember redesign and mobile navigation
+
+### Direction
+Replaced the earlier corner-bracket-heavy Orbital treatment with a more substantial Ember interface direction: near-black surfaces, strong orange accents, warm white typography, Space Grotesk display/UI type and IBM Plex Mono instrumentation. The prior multi-corner background graphics are explicitly removed from buttons and card surfaces in the final override layer.
+
+### Implementation changes
+- Added Anime.js 5.0.1 (MIT) as a runtime dependency; the item price-history SVG line paths now draw in with a short stagger when the selected range, chart mode or data count changes. The effect respects `prefers-reduced-motion` and cancels active runs on cleanup.
+- Rebuilt the mobile navigation as a floating five-destination dock with a full-screen, grouped workspace menu for the deeper tool hierarchy. Added a labelled close control, larger touch targets, safe-area spacing and a dedicated orange active state.
+- Reworked chart surfaces, axes, grid, tooltip, range controls and item-action controls to use the Ember materials. Replaced the pale chart canvas and filter surfaces with dark panels and restrained orange signal styling.
+- Added broad legacy workspace overrides for filter/search panels, tables, cards, dialogs, Trading Terminal, Combat Studio, Quest Pathway, Loadout, High Alcher, account and utility surfaces.
+- Preserved the existing filter/search/table/chart interactions and the existing desktop navigation/layout.
+
+### Files changed
+- `src/watched-interface.css`
+- `src/main.jsx`
+- `package.json`
+- `index.html`
+
+### Validation still required
+This commit has not yet been built or visually checked in a browser. Verify the package install, `npm test`, `npm run build`, all page families, chart interactions, movable/resizable columns, filter persistence, mobile menu opening/closing and iPhone safe-area behaviour before merging or deploying.
