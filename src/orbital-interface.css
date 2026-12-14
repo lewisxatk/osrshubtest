@@ -1,0 +1,82 @@
+/* OSRS HUB — ORBITAL INTELLIGENCE DESIGN SYSTEM
+   One permanent theme. Technical brackets, crosshair geometry, instrument typography.
+   This layer intentionally changes presentation only; market/combat logic remains untouched. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+
+:root,html,html[data-theme]{
+  color-scheme:dark;
+  --oh-bg:#080a0c;--oh-surface:#0e1114;--oh-surface2:#13181c;--oh-text:#e9e7df;
+  --oh-muted:#858b8e;--oh-line:#293034;--oh-accent:#d7a84f;--oh-accent2:#f0d18b;
+  --oh-positive:#8bbf9b;--oh-negative:#d77d72;--oh-shadow:0 18px 54px rgba(0,0,0,.42);--oh-glow:rgba(215,168,79,.13);
+  --hub-bg:#080a0c;--hub-panel:#0e1114;--hub-panel-strong:#101417;--hub-panel-soft:#14191d;
+  --hub-text:#e9e7df;--hub-muted:#858b8e;--hub-line:#293034;--hub-accent:#d7a84f;--hub-accent-2:#f0d18b;
+  --hub-gold:#d7a84f;--hub-green:#8bbf9b;--hub-red:#d77d72;--hub-shadow:0 18px 54px rgba(0,0,0,.42);--hub-glow:rgba(215,168,79,.13);
+  --hub-radius:2px;--hub-radius-sm:2px;--hub-radius-md:2px;--hub-radius-lg:2px;
+  --orbital-ease:cubic-bezier(.2,.75,.25,1);
+  font-family:'Space Grotesk',Arial,sans-serif;
+}
+html,body,#root{background:#080a0c!important;color:#e9e7df!important}
+body{font-family:'Space Grotesk',Arial,sans-serif;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)!important;background-size:48px 48px!important}
+body:before,.app:before{content:none!important}
+.app{color:#e9e7df!important;background:transparent!important}
+.app *{scrollbar-color:#3b4245 #0b0e10}
+.app :is(h1,h2,h3,h4,.brand,.hero h1,.pageIntro h1){font-family:'Barlow Condensed','Space Grotesk',sans-serif!important;text-transform:uppercase;letter-spacing:.035em!important;font-weight:700}
+.app :is(p,label,button,input,select,textarea,td,th,small){font-family:'Space Grotesk',Arial,sans-serif}
+.app :is(.eyebrow,.hubEyebrow,.hubSidebarLabel,.td-topline,.td-eyebrow,.status,.stat small,.tablewrap th,.tablewrap thead th,.environmentBadge,.terminalOverviewStrip small){font-family:'DM Mono',monospace!important;letter-spacing:.12em;text-transform:uppercase}
+.app .nav{background:rgba(8,10,12,.94)!important;border-bottom:1px solid #343b3e!important;box-shadow:0 8px 28px #0008!important;backdrop-filter:blur(16px)!important}
+.app .brand{font-size:23px!important;letter-spacing:.08em!important}
+.app .brand b{color:#d7a84f!important;background:none!important;-webkit-text-fill-color:#d7a84f!important}
+.app .brand span{color:#e9e7df!important}
+.app .navlinks button,.app .extrasDock>button{border-radius:2px!important;color:#92999b!important;transition:color .18s,border-color .18s,background .18s!important}
+.app .navlinks button.active,.app .extrasDock>button.active{background:#171b1e!important;border:1px solid #5b4b2f!important;color:#f0d18b!important;box-shadow:inset 0 -2px #d7a84f!important}
+.app :is(.panel,.card,.marketCard,.analysisCard,.analysis-card,.dashboardCard,.toolCard,.watchCard,.rule,.sectionCard,.workspaceCard,.stat,.tablewrap,.lm-table-wrap,.terminalDesk,.td-stat-grid article,.terminalOverviewStrip article,.cs-panel){background:#0e1114!important;border:1px solid #293034!important;border-radius:2px!important;box-shadow:none!important}
+.app :is(.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.sectionCard,.workspaceCard,.stat,.td-stat-grid article){position:relative}
+.app :is(.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.sectionCard,.workspaceCard,.stat,.td-stat-grid article):before{content:"";position:absolute;left:-1px;top:-1px;width:12px;height:12px;border-left:1px solid #d7a84f;border-top:1px solid #d7a84f;pointer-events:none}
+.app :is(.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.sectionCard,.workspaceCard,.stat,.td-stat-grid article):after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-right:1px solid #d7a84f;border-bottom:1px solid #d7a84f;pointer-events:none}
+.app :is(.primary,.secondary,.iconbtn,.filterButton,.loadMore,.mobileToolBtn,.themePickerButton,.cs-primary,.cs-secondary,.td-theme-control button){border-radius:2px!important;box-shadow:none!important;position:relative;transition:background .18s,border-color .18s,color .18s,transform .18s!important}
+.app :is(.primary,.cs-primary){background:#d7a84f!important;color:#111!important;border:1px solid #f0d18b!important;font-weight:700!important}
+.app :is(.primary,.cs-primary):hover{background:#f0d18b!important;transform:translateY(-1px)}
+.app :is(.secondary,.iconbtn,.filterButton,.loadMore,.mobileToolBtn,.cs-secondary,.themePickerButton){background:#111619!important;color:#d9d9d2!important;border:1px solid #3a4245!important}
+.app :is(.secondary,.iconbtn,.filterButton,.loadMore,.mobileToolBtn,.cs-secondary,.themePickerButton):hover{border-color:#d7a84f!important;color:#f0d18b!important;background:#191d1f!important}
+.app :is(button,a,[role=button]):focus-visible,.app :is(input,select,textarea):focus-visible{outline:1px solid #d7a84f!important;outline-offset:3px!important;box-shadow:0 0 0 3px rgba(215,168,79,.12)!important}
+.app input,.app select,.app textarea,.app .globalSearch,.app .search{background:#090c0e!important;color:#e9e7df!important;border:1px solid #343d40!important;border-radius:2px!important;box-shadow:none!important}
+.app input::placeholder,.app textarea::placeholder{color:#697174!important}
+.app table thead th,.app th{background:#151a1d!important;color:#92999b!important;border-color:#30383b!important}
+.app table td,.app td{border-color:#242b2e!important;color:#d8d9d4}
+.app table tbody tr:hover{background:#171c1f!important}
+.app .desktopHubSidebar{background:#0b0e10!important;border-color:#293034!important}
+.app .desktopHubSidebar>button.active{background:#191b1b!important;border:1px solid #65512f!important;color:#f0d18b!important}
+.app .desktopHubSidebar>button:hover{background:#151a1d!important;border-color:#394246!important}
+.app .hero h1,.app .pageIntro h1{font-size:clamp(42px,6vw,76px)!important;line-height:.92!important}
+.app .eyebrow,.app .hubEyebrow,.app .td-eyebrow{color:#d7a84f!important}
+.app .status,.app .environmentBadge{border:1px solid #4a4030!important;border-radius:2px!important;background:#14130f!important;color:#e1c27e!important}
+.app .dot,.app .hubLiveDot,.app .td-live-dot{background:#d7a84f!important;box-shadow:0 0 10px rgba(215,168,79,.5)!important}
+.app .tablewrap,.app .lm-table-wrap{border-radius:2px!important;overflow:hidden}
+.app .globalResults,.app .extrasMenu,.app .profileMenu,.app .dropdownPanel,.app .commandPalette,.app .themePickerMenu{background:#101417!important;border:1px solid #394246!important;border-radius:2px!important}
+.app .themePicker{display:none!important}
+.app .td-hero h2 span,.app .hubCommandHero h1 span{color:#d7a84f!important}
+.app .td-stat-grid article,.app .terminalOverviewStrip article{background:#101518!important}
+.app .td-stat-grid strong,.app .terminalOverviewStrip strong{color:#e9e7df!important}
+.app .td-market-status,.app .td-panel,.app .td-chart-panel,.app .td-table-panel{background:#0e1316!important;border:1px solid #293438!important;border-radius:2px!important}
+.app .cs-panel,.app .cs-controls,.app .cs-workspace-controls,.app .cs-slot{background:#0e1114!important;border-color:#30383b!important;border-radius:2px!important;color:#e9e7df!important}
+.app .cs-slot{border:1px solid #394246!important}
+.app .cs-slot:hover,.app .cs-gear-row:hover{border-color:#d7a84f!important}
+.app .cs-ok,.app .cs-build-status:not(.is-error){color:#8bbf9b!important}
+.app .cs-build-status.is-error{color:#d77d72!important}
+.app .siteFooter{border-color:#293034!important}
+.app a{color:#e3bd72}
+.app .navlinks button:hover,.app .desktopHubSidebar>button:hover{color:#f0d18b!important}
+.app :is(.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.sectionCard,.workspaceCard,.stat,.td-stat-grid article):hover{border-color:#625033!important;transform:translateY(-1px);transition:transform .22s var(--orbital-ease),border-color .22s var(--orbital-ease)}
+/* Fine crosshair markers: restrained and repeated, never decorative clutter. */
+.app .eyebrow:before,.app .hubEyebrow:before,.app .td-eyebrow:before{content:"+";display:inline-block;margin-right:8px;color:#d7a84f;font-family:'DM Mono',monospace;font-size:15px}
+.app .pageIntro,.app .hero,.app .hubCommandHero,.app .td-hero{position:relative}
+.app .pageIntro:after,.app .hero:after,.app .hubCommandHero:after,.app .td-hero:after{content:"";position:absolute;right:0;top:0;width:18px;height:18px;border-top:1px solid #d7a84f;border-right:1px solid #d7a84f;opacity:.7;pointer-events:none}
+.app .nav,.app .desktopHubSidebar,.app .siteFooter{backdrop-filter:blur(12px)}
+@keyframes orbitalScan{0%{transform:translateY(-110%);opacity:0}15%{opacity:.18}85%{opacity:.12}100%{transform:translateY(110%);opacity:0}}
+.app .hubCommandHero:before,.app .td-hero:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#d7a84f,transparent);opacity:.55;animation:orbitalScan 7s linear infinite;pointer-events:none}
+@keyframes orbitalPulse{0%,100%{opacity:.42}50%{opacity:1}}
+.app .hubLiveDot,.app .td-live-dot{animation:orbitalPulse 2.4s ease-in-out infinite}
+.app .loading,.app .skeleton{background:linear-gradient(90deg,#101518 20%,#20272a 40%,#101518 60%)!important;background-size:220% 100%!important;animation:orbitalShimmer 1.5s linear infinite}
+@keyframes orbitalShimmer{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:760px){body{background-size:34px 34px!important}.app .nav{padding-left:12px!important;padding-right:12px!important}.app .hero{gap:16px}.app :is(.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.sectionCard,.workspaceCard,.stat){border-radius:2px!important}}
