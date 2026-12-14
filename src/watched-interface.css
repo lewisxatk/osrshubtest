@@ -527,3 +527,23 @@ html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button
     animation:none!important
   }
 }
+
+
+/* Radar-style sweep: abstract instrumentation only, no globe or satellite imagery. */
+.app .hubHeroAtmosphere{overflow:hidden;pointer-events:none}
+.app .hubHeroAtmosphere:after{
+  content:"";position:absolute;right:-7%;top:-52%;width:min(52vw,520px);aspect-ratio:1;
+  border:1px solid rgba(224,161,90,.10);border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg 292deg,rgba(224,161,90,.015) 318deg,rgba(224,161,90,.14) 350deg,transparent 360deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 16%,#000 16.4% 67%,transparent 67.5%);
+  mask:radial-gradient(circle,transparent 0 16%,#000 16.4% 67%,transparent 67.5%);
+  animation:orbitalRadarSweep 26s linear infinite
+}
+.app .hubHeroAtmosphere:before{
+  content:"";position:absolute;right:calc(min(52vw,520px)*.18);top:calc(min(52vw,520px)*.18);
+  width:1px;height:min(52vw,520px)*.64;background:linear-gradient(transparent,rgba(224,161,90,.15),transparent);
+  opacity:.5
+}
+@keyframes orbitalRadarSweep{to{transform:rotate(360deg)}}
+@media(max-width:760px){.app .hubHeroAtmosphere:after{width:78vw;right:-35%;top:-15%;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.app .hubHeroAtmosphere:after{animation:none!important}}
