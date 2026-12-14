@@ -18,12 +18,15 @@ test("Trading Terminal has independent persistent Custom Scanner profiles", () =
   assert.ok(app.includes('"osrshub-terminal-profiles"'));
 });
 
-test("Frost and Opera themes are selectable and have their own full theme tokens", () => {
-  assert.ok(app.includes('frost:"Aurora Frost"'));
-  assert.ok(app.includes('opera:"Opera Red"'));
-  assert.ok(app.includes('"frost","dark","comfort","aurora","void","opera"'));
-  assert.ok(styles.includes('html[data-theme="frost"]'));
-  assert.ok(styles.includes('html[data-theme="opera"]'));
+test("Ember redesign locks the app to one dark theme and loads the new design layer", () => {
+  assert.ok(app.includes('useState("orbital")'));
+  assert.ok(app.includes('import "./watched-interface.css"'));
+  assert.ok(!app.includes("<ThemePicker theme={theme}"));
+  const ember = readFileSync(new URL("../src/watched-interface.css", import.meta.url), "utf8");
+  assert.ok(ember.includes("--oh-accent:#ff8a24"));
+  assert.ok(ember.includes("Space Grotesk"));
+  assert.ok(ember.includes("IBM Plex Mono"));
+  assert.ok(ember.includes("prefers-reduced-motion"));
 });
 
 test("Watchlist price movement feedback is more visible and respects reduced motion", () => {
