@@ -748,3 +748,48 @@ html[data-theme="orbital"] .app .siteFooter{padding-bottom:calc(115px + env(safe
 
 html[data-theme="orbital"] .app .chartOptionsMenu strong:nth-of-type(2),html[data-theme="orbital"] .app .chartOptionsMenu strong:nth-of-type(2)+.chartModeButtons{display:none!important}
 html[data-theme="orbital"] .app .mobileNav>button.mobileMenuTrigger{color:var(--ember-orange-hot)!important}
+
+
+/* R51: the mobile menu is portalled to body, so its viewport styles must not depend on .app ancestry. */
+html[data-theme="orbital"] .mobileMore.groupedMobileMore{
+ display:none!important;position:fixed!important;inset:0!important;z-index:10000!important;
+ width:100vw!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:calc(22px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))!important;
+ border:0!important;border-top:3px solid var(--ember-orange)!important;border-radius:0!important;
+ background:rgba(9,10,10,.985)!important;color:var(--ember-white)!important;
+ backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;
+}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore.open{display:flex!important;flex-direction:column!important;gap:18px!important;animation:emberMenuIn .28s cubic-bezier(.2,.75,.25,1) both}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:0 0 16px!important;border-bottom:1px solid var(--ember-line)!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreHeader small{display:block!important;color:var(--ember-orange)!important;font:10px var(--ember-mono)!important;letter-spacing:.14em!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreHeader strong{display:block!important;margin-top:6px!important;color:var(--ember-white)!important;font:700 28px var(--ember-font)!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreHeader button{width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border:1px solid var(--ember-line-hot)!important;border-radius:10px!important;background:var(--ember-panel-raised)!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreGroup{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreGroup h4{grid-column:1/-1!important;margin:0 0 2px!important;color:var(--ember-orange)!important;font:600 10px var(--ember-mono)!important;letter-spacing:.12em!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreGroup button{min-height:48px!important;padding:10px 12px!important;text-align:left!important;border:1px solid var(--ember-line)!important;border-radius:8px!important;background:var(--ember-panel)!important;color:var(--ember-muted)!important;font:500 12px var(--ember-font)!important;touch-action:manipulation!important}
+html[data-theme="orbital"] .mobileMore.groupedMobileMore .mobileMoreGroup button.active{border-color:var(--ember-orange)!important;background:var(--ember-orange-wash)!important;color:var(--ember-orange-hot)!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel{background:#101112!important;color:#f4f1eb!important;border:1px solid #383b3d!important;box-shadow:0 -18px 60px rgba(0,0,0,.65)!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcPopover{background:transparent!important;color:#f4f1eb!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcFields label{color:#a5a19a!important;font-size:12px!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcFields input{background:#0b0c0d!important;color:#f4f1eb!important;border:1px solid #514b43!important;border-radius:10px!important;box-shadow:none!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcFields input::placeholder{color:#77736d!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult>div{background:#191b1c!important;color:#f4f1eb!important;border:1px solid #303436!important;border-radius:11px!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult span{color:#a5a19a!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult strong,html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult b{color:#f4f1eb!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult strong.green{color:#86c99c!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult strong.redtxt{color:#ff7b78!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult .quickCalcResultWide{background:#211b2e!important;border-color:#68549a!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult .quickCalcResultWide span,html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcResult .quickCalcResultWide small{color:#b8aecb!important}
+html[data-theme="orbital"] .mobileQuickCalcPanel .quickCalcNote{color:#a5a19a!important;line-height:1.55!important}
+html[data-theme="orbital"] .mobileQuickCalcHead strong{color:#f4f1eb!important}
+html[data-theme="orbital"] .mobileQuickCalcHead>button{background:#191b1c!important;color:#f4f1eb!important;border-color:#514b43!important}
+html[data-theme="orbital"] .app .chartColorControls{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+html[data-theme="orbital"] .app .chartColorControls label{display:grid!important;gap:5px!important;color:var(--ember-muted)!important;font-size:10px!important}
+html[data-theme="orbital"] .app .chartColorControls select{width:100%!important;min-width:0!important;background:#101112!important;color:var(--ember-white)!important;border:1px solid var(--ember-line-hot)!important;border-radius:7px!important;padding:8px!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-line-curve{filter:drop-shadow(0 0 6px currentColor)!important;transition:filter .25s ease,stroke-width .25s ease}
+html[data-theme="orbital"] .app .chartTouch .recharts-active-dot circle{filter:drop-shadow(0 0 7px currentColor)}
+html[data-theme="orbital"] .app .chartbox{position:relative!important}
+html[data-theme="orbital"] .app .chartbox:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 0%,rgba(255,138,36,.035) 48%,transparent 72%);background-size:220% 100%;animation:chartSweep 8s ease-in-out infinite}
+@keyframes chartSweep{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){html[data-theme="orbital"] .mobileMore.groupedMobileMore.open,html[data-theme="orbital"] .app .chartbox:after{animation:none!important}}
