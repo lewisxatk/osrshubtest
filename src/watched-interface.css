@@ -547,3 +547,201 @@ html[data-theme="orbital"] .app :is(.globalResults button,.commandResults button
 @keyframes orbitalRadarSweep{to{transform:rotate(360deg)}}
 @media(max-width:760px){.app .hubHeroAtmosphere:after{width:78vw;right:-35%;top:-15%;opacity:.55}}
 @media(prefers-reduced-motion:reduce){.app .hubHeroAtmosphere:after{animation:none!important}}
+
+
+
+/* =========================================================
+   OSRS HUB / EMBER SYSTEM — full interface redesign pass
+   One material language across legacy workspaces and tools.
+   ========================================================= */
+:root{
+  --ember-bg:#070707;
+  --ember-panel:#101112;
+  --ember-panel-raised:#17191b;
+  --ember-panel-soft:#1d2022;
+  --ember-line:#2b2e30;
+  --ember-line-hot:#55504a;
+  --ember-white:#f5f2ec;
+  --ember-muted:#a5a29c;
+  --ember-dim:#77746f;
+  --ember-orange:#ff8a24;
+  --ember-orange-hot:#ffad55;
+  --ember-orange-wash:rgba(255,138,36,.12);
+  --ember-green:#91c7a1;
+  --ember-red:#e9877c;
+  --ember-font:"Space Grotesk",Arial,sans-serif;
+  --ember-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+html[data-theme="orbital"]{
+  --orb-bg:var(--ember-bg);
+  --orb-surface:var(--ember-panel);
+  --orb-surface-2:var(--ember-panel-raised);
+  --orb-surface-3:var(--ember-panel-soft);
+  --orb-line:var(--ember-line);
+  --orb-line-strong:var(--ember-line-hot);
+  --orb-text:var(--ember-white);
+  --orb-muted:var(--ember-muted);
+  --orb-dim:var(--ember-dim);
+  --orb-accent:var(--ember-orange);
+  --orb-accent-strong:var(--ember-orange-hot);
+  --orb-accent-wash:var(--ember-orange-wash);
+  --orb-font-sans:var(--ember-font);
+  --orb-font-mono:var(--ember-mono);
+  --hub-bg:var(--ember-bg);--hub-panel:var(--ember-panel);--hub-panel-strong:var(--ember-panel-raised);
+  --hub-panel-soft:var(--ember-panel-raised);--hub-text:var(--ember-white);--hub-muted:var(--ember-muted);
+  --hub-line:var(--ember-line);--hub-accent:var(--ember-orange);--hub-accent-2:var(--ember-orange-hot);
+  --oh-bg:var(--ember-bg);--oh-surface:var(--ember-panel);--oh-surface2:var(--ember-panel-raised);
+  --oh-text:var(--ember-white);--oh-muted:var(--ember-muted);--oh-line:var(--ember-line);
+  --oh-accent:var(--ember-orange);--oh-accent2:var(--ember-orange-hot);
+  --td-bg:var(--ember-bg);--td-panel:var(--ember-panel);--td-panel2:var(--ember-panel-raised);
+  --td-border:var(--ember-line);--td-text:var(--ember-white);--td-muted:var(--ember-muted);
+  --td-accent:var(--ember-orange);
+  --cs-bg:var(--ember-bg);--cs-panel:var(--ember-panel);--cs-line:var(--ember-line);
+  --cs-text:var(--ember-white);--cs-muted:var(--ember-muted);--cs-accent:var(--ember-orange);
+  --qp-bg:var(--ember-bg);--qp-panel:var(--ember-panel);--qp-line:var(--ember-line);
+  --qp-text:var(--ember-white);--qp-muted:var(--ember-muted);--qp-accent:var(--ember-orange);
+  --lo-bg:var(--ember-bg);--lo-panel:var(--ember-panel);--lo-line:var(--ember-line);
+  --lo-text:var(--ember-white);--lo-muted:var(--ember-muted);--lo-accent:var(--ember-orange);
+}
+html[data-theme="orbital"],html[data-theme="orbital"] body,html[data-theme="orbital"] #root,
+html[data-theme="orbital"] .app{background:var(--ember-bg)!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] body{font-family:var(--ember-font)!important;letter-spacing:0}
+html[data-theme="orbital"] body:before{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px}
+html[data-theme="orbital"] body:after{background:linear-gradient(180deg,transparent,rgba(255,138,36,.045),transparent);height:18vh}
+html[data-theme="orbital"] .app :is(h1,h2,h3,h4,.brand,.hero h1,.pageIntro h1,.hubCommandHero h1,.td-hero h2){
+  font-family:var(--ember-font)!important;font-weight:700;letter-spacing:-.055em;color:var(--ember-white)
+}
+html[data-theme="orbital"] .app :is(.eyebrow,.hubEyebrow,.td-eyebrow,.hubSidebarLabel,.hubSidebarFooter small,.backtestSmallTag){
+  font-family:var(--ember-mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ember-orange)!important
+}
+html[data-theme="orbital"] .app :is(p,.muted,.pageIntro p,.hero p,.td-panel-head small,.stat small){color:var(--ember-muted)}
+html[data-theme="orbital"] .app :is(.nav,.desktopHubSidebar,.mobileNav){
+  background:rgba(7,7,7,.96)!important;border-color:var(--ember-line)!important;box-shadow:none!important
+}
+/* Remove the old corner-bracket treatment. One clean border per surface. */
+html[data-theme="orbital"] .app :is(button,.stat,.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.watchcard,.rule,.sectionCard,.workspaceCard,.chartbox,.detailgrid>div,.terminalOverviewStrip article,.hubCommandCard,.hubCommandPanel,.hubCommandSection,.cs-panel,.cs-card,.cs-section,.loadoutCard,.questCard,.jhaChartCard,.jhaFilters,.jhaTableCard,.filterPanel,.chartOptionsMenu,.drawer,.modal,.dropdownPanel,.notificationPopover,.profileMenu,.extrasMenu){
+  background-image:none!important;box-shadow:none!important
+}
+html[data-theme="orbital"] .app :is(.stat,.panel,.card,.marketCard,.analysisCard,.dashboardCard,.toolCard,.watchCard,.watchcard,.rule,.sectionCard,.workspaceCard,.chartbox,.detailgrid>div,.terminalOverviewStrip article,.hubCommandCard,.hubCommandPanel,.hubCommandSection,.cs-panel,.cs-card,.cs-section,.loadoutCard,.questCard,.jhaChartCard,.jhaFilters,.jhaTableCard,.filterPanel,.chartOptionsMenu,.drawer,.modal,.dropdownPanel,.notificationPopover,.profileMenu,.extrasMenu){
+  background-color:var(--ember-panel)!important;border:1px solid var(--ember-line)!important;border-radius:9px!important;color:var(--ember-white)!important
+}
+html[data-theme="orbital"] .app :is(button,.primary,.secondary,.filterButton,.loadMore,.mobileToolBtn,.hubActionPrimary,.hubActionSecondary,.td-refresh,.td-create-alert-btn,.cs-primary,.cs-secondary,.rangeButtons button,.td-scanner-tabs button,.td-left-tabs button,.td-quick-filter-grid button,.chartOptionsMenu button,.mobileAnalyticsActions button){
+  min-height:38px;border:1px solid var(--ember-line-hot)!important;border-radius:7px!important;
+  background:var(--ember-panel-raised)!important;background-image:none!important;color:var(--ember-white)!important;
+  box-shadow:none!important;font-family:var(--ember-font)!important;font-weight:600;letter-spacing:-.01em;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease
+}
+html[data-theme="orbital"] .app :is(button,.primary,.secondary,.filterButton,.hubActionPrimary,.hubActionSecondary,.td-refresh,.td-create-alert-btn,.cs-primary,.cs-secondary):hover{
+  border-color:var(--ember-orange)!important;background:rgba(255,138,36,.10)!important;color:var(--ember-orange-hot)!important;transform:translateY(-1px)
+}
+html[data-theme="orbital"] .app :is(.primary,.hubActionPrimary,.cs-primary,.td-create-alert-btn,.rangeButtons button.active,.td-scanner-tabs button.active,.td-left-tabs button.active,.td-quick-filter-grid button.active,.questTabs button.active){
+  background:var(--ember-orange)!important;border-color:var(--ember-orange)!important;color:#17100a!important;font-weight:800
+}
+html[data-theme="orbital"] .app :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.globalSearch,.search){
+  background:#0b0c0d!important;color:var(--ember-white)!important;border:1px solid var(--ember-line-hot)!important;border-radius:7px!important;box-shadow:none!important
+}
+html[data-theme="orbital"] .app :is(input,select,textarea):focus-visible{outline:2px solid var(--ember-orange)!important;outline-offset:1px!important}
+html[data-theme="orbital"] .app :is(input,textarea)::placeholder{color:#77746f!important}
+html[data-theme="orbital"] .app :is(.tablewrap,.lm-table-wrap,.backtestTradeTable,.td-table-scroll,.td-watch-list,.td-market-table-panel,.td-chart-panel){
+  background:var(--ember-panel)!important;border:1px solid var(--ember-line)!important;border-radius:9px!important;box-shadow:none!important
+}
+html[data-theme="orbital"] .app table :is(th,td){background:transparent!important;color:var(--ember-white)!important;border-color:var(--ember-line)!important}
+html[data-theme="orbital"] .app table th{color:var(--ember-muted)!important;font:500 10px var(--ember-mono)!important;text-transform:uppercase;letter-spacing:.08em}
+html[data-theme="orbital"] .app :is(.stat strong,.panelstats strong,.td-stat-grid strong,.terminalOverviewStrip strong){font-family:var(--ember-font)!important;font-weight:700!important;letter-spacing:-.045em}
+html[data-theme="orbital"] .app :is(.stat,.panel,.card,.toolCard,.workspaceCard):hover{border-color:#4a4036!important;transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,0,0,.2)!important}
+html[data-theme="orbital"] .app :is(.positive,.green,.profit){color:var(--ember-green)!important}
+html[data-theme="orbital"] .app :is(.negative,.red,.loss){color:var(--ember-red)!important}
+html[data-theme="orbital"] .app :is(.chartbox,.charthead,.chartTouch,.rangeButtons,.chartOptionsMenu,.mobileAnalyticsActions,.itemFullSections,.itemFullHero,.itemInfoGrid,.itemDetailGrid,.itemDetailCard,.td-chart-wrap,.td-chart-toolbar,.td-price-strip,.td-chart-empty,.multiGraphCompare,.miniGraphCard){
+  background-color:var(--ember-panel)!important;color:var(--ember-white)!important;border-color:var(--ember-line)!important
+}
+html[data-theme="orbital"] .app .chartbox{padding:18px!important;overflow:hidden}
+html[data-theme="orbital"] .app .charthead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:0 0 15px!important;border-bottom:1px solid var(--ember-line)!important}
+html[data-theme="orbital"] .app .charthead strong{font:700 clamp(18px,2vw,23px) var(--ember-font)!important;letter-spacing:-.04em;color:var(--ember-white)!important}
+html[data-theme="orbital"] .app .charthead small{display:block;color:var(--ember-muted)!important;font:11px var(--ember-font)!important;line-height:1.5;margin-top:5px}
+html[data-theme="orbital"] .app .chartHeadActions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+html[data-theme="orbital"] .app .chartHeadActions button{min-height:36px;padding:0 11px!important;font-size:11px!important}
+html[data-theme="orbital"] .app .rangeButtons{display:flex;gap:7px;flex-wrap:wrap;padding:14px 0 10px!important}
+html[data-theme="orbital"] .app .rangeButtons button{min-width:58px;padding:0 12px!important}
+html[data-theme="orbital"] .app .chartTouch{min-height:290px;padding:12px 8px 6px!important;border:1px solid #242729!important;border-radius:8px!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,138,36,.055),transparent 58%),#0b0c0d!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-cartesian-grid line{stroke:#292d2f!important;stroke-dasharray:2 7!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-cartesian-axis-line{stroke:#424548!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-text{fill:#8e8b85!important;font:10px var(--ember-mono)!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-line-curve{filter:drop-shadow(0 0 5px rgba(255,138,36,.20))}
+html[data-theme="orbital"] .app .chartTouch .recharts-tooltip-wrapper{filter:drop-shadow(0 12px 25px rgba(0,0,0,.55))}
+html[data-theme="orbital"] .app .recharts-default-tooltip,.app .chartTooltip,.app .td-chart-tooltip{
+  background:#151718!important;color:var(--ember-white)!important;border:1px solid #55402d!important;border-radius:7px!important;box-shadow:0 14px 30px rgba(0,0,0,.45)!important
+}
+html[data-theme="orbital"] .app .chartTouch .recharts-line-curve{stroke-width:2.8px!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-cartesian-grid-bg{fill:transparent!important}
+html[data-theme="orbital"] .app .chartOptionsMenu{padding:14px!important}
+html[data-theme="orbital"] .app .mobileAnalyticsActions{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0!important}
+html[data-theme="orbital"] .app .mobileAnalyticsActions button{flex:1;min-width:0}
+html[data-theme="orbital"] .app .mobileAnalyticsActions .openItemPageBtn{flex-basis:100%}
+html[data-theme="orbital"] .app .itemInfoGrid>div,.app .itemDetailCard{border:1px solid var(--ember-line)!important;border-radius:8px!important;background:var(--ember-panel-raised)!important}
+html[data-theme="orbital"] .app .td-chart-wrap{border-radius:8px!important;overflow:hidden}
+html[data-theme="orbital"] .app .td-chart-tooltip{background:#151718!important;border:1px solid #55402d!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] .app .recharts-cartesian-grid line{stroke:#292d2f!important}
+html[data-theme="orbital"] .app .recharts-text{fill:#918d86!important;font-family:var(--ember-mono)!important}
+html[data-theme="orbital"] .app .td-chart-toolbar button{background:var(--ember-panel-raised)!important;border:1px solid var(--ember-line-hot)!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] .app .td-chart-toolbar button.active{background:var(--ember-orange)!important;color:#17100a!important;border-color:var(--ember-orange)!important}
+/* Remove pale legacy surfaces left behind by older market and workspace styles. */
+html[data-theme="orbital"] .app :is(.filterPanel,.filterbar,.filterHeader,.filterActions,.quickFilters,.quickTools,.quickToolsLauncher,.quickToolsPopover,.smartFinder,.smartInputs,.smartList,.mobileFlipCard,.mobilePriceRow,.scoreExplain,.condition,.condition select,.condition input,.screenerFilters,.screenerToolbar,.screenerSearch,.marketFilters,.itemSearchSuggestions,.itemSearchSuggestions button,.td-left-tools,.td-left-section,.td-panel-head,.td-watch-row,.td-market-status,.td-bottom-cards article,.td-custom-scanner,.td-alerts-panel,.questProgressCard,.questMainCard,.questSideCard,.loadoutHero,.loadoutPlannerPanel,.jhaHero,.jhaStatGrid article,.jhaRuneCard,.jhaSearch,.manualAccountStats,.manualAccountGrid input,.knowledgeSavedBar){
+  background-color:var(--ember-panel)!important;color:var(--ember-white)!important;border-color:var(--ember-line)!important;box-shadow:none!important
+}
+html[data-theme="orbital"] .app :is(.filterPanel,.filterbar,.quickToolsPopover,.smartFinder,.screenerFilters,.marketFilters,.td-left-tools,.td-custom-scanner,.td-alerts-panel){border-radius:9px!important}
+html[data-theme="orbital"] .app :is(.filterPanel,.quickToolsPopover,.smartFinder,.screenerFilters,.marketFilters) :is(label,span,p,small){color:var(--ember-muted)!important}
+html[data-theme="orbital"] .app :is(.filterPanel,.quickToolsPopover,.smartFinder,.screenerFilters,.marketFilters) button{background:var(--ember-panel-raised)!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] .app :is(.filterPanel,.quickToolsPopover,.smartFinder,.screenerFilters,.marketFilters) button.active{background:var(--ember-orange)!important;color:#17100a!important}
+html[data-theme="orbital"] .app .mobileNav{
+  position:fixed!important;z-index:900!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  width:auto!important;height:66px!important;padding:6px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px!important;border:1px solid #383b3d!important;border-radius:15px!important;background:rgba(17,18,19,.97)!important;
+  box-shadow:0 14px 44px rgba(0,0,0,.55)!important;backdrop-filter:blur(22px) saturate(130%)
+}
+html[data-theme="orbital"] .app .mobileNav>button{
+  min-width:0!important;min-height:0!important;height:52px!important;border:0!important;border-radius:9px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  background:transparent!important;color:#85827d!important;font:600 9px var(--ember-font)!important
+}
+html[data-theme="orbital"] .app .mobileNav>button svg{width:19px;height:19px;stroke-width:1.8}
+html[data-theme="orbital"] .app .mobileNav>button.active{background:var(--ember-orange-wash)!important;color:var(--ember-orange-hot)!important}
+html[data-theme="orbital"] .app .mobileNav>button.active:after{content:"";width:18px;height:2px;background:var(--ember-orange);position:absolute;bottom:4px;border-radius:2px}
+html[data-theme="orbital"] .app .mobileMore{
+  display:none;position:fixed!important;z-index:950!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+  width:100%!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;
+  padding:calc(22px + env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom))!important;
+  border:0!important;border-top:3px solid var(--ember-orange)!important;border-radius:0!important;
+  background:rgba(9,10,10,.985)!important;backdrop-filter:blur(24px)!important;
+  box-shadow:0 -30px 80px rgba(0,0,0,.8)!important
+}
+html[data-theme="orbital"] .app .mobileMore.open{display:flex!important;flex-direction:column!important;gap:18px!important;animation:emberMenuIn .28s cubic-bezier(.2,.75,.25,1) both}
+html[data-theme="orbital"] .app .mobileMoreHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 16px;border-bottom:1px solid var(--ember-line)}
+html[data-theme="orbital"] .app .mobileMoreHeader small{display:block;color:var(--ember-orange)!important;font:10px var(--ember-mono)!important;letter-spacing:.14em}
+html[data-theme="orbital"] .app .mobileMoreHeader strong{display:block;margin-top:6px;color:var(--ember-white)!important;font:700 28px var(--ember-font)!important;letter-spacing:-.06em}
+html[data-theme="orbital"] .app .mobileMoreHeader button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ember-line-hot)!important;border-radius:10px!important;background:var(--ember-panel-raised)!important;color:var(--ember-white)!important}
+html[data-theme="orbital"] .app .mobileMoreGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-theme="orbital"] .app .mobileMoreGroup h4{grid-column:1/-1;margin:0 0 2px;color:var(--ember-orange)!important;font:600 10px var(--ember-mono)!important;letter-spacing:.12em}
+html[data-theme="orbital"] .app .mobileMoreGroup button{min-height:48px!important;padding:10px 12px!important;text-align:left!important;border:1px solid var(--ember-line)!important;border-radius:8px!important;background:var(--ember-panel)!important;color:var(--ember-muted)!important;font:500 12px var(--ember-font)!important}
+html[data-theme="orbital"] .app .mobileMoreGroup button.active{border-color:var(--ember-orange)!important;background:var(--ember-orange-wash)!important;color:var(--ember-orange-hot)!important}
+html[data-theme="orbital"] .app .mobileQuickCalcFab{right:18px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:54px!important;height:54px!important;border:1px solid #ffb15d!important;border-radius:14px!important;background:var(--ember-orange)!important;color:#17100a!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+html[data-theme="orbital"] .app main{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+html[data-theme="orbital"] .app .siteFooter{padding-bottom:calc(115px + env(safe-area-inset-bottom))!important}
+@keyframes emberMenuIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:761px){
+ html[data-theme="orbital"] .app .mobileNav{display:none!important}
+ html[data-theme="orbital"] .app .mobileMore{display:none!important}
+}
+@media(max-width:760px){
+ html[data-theme="orbital"] .app .nav{border-bottom:1px solid var(--ember-line)!important}
+ html[data-theme="orbital"] .app .chartbox{padding:13px!important}
+ html[data-theme="orbital"] .app .charthead{display:block!important}
+ html[data-theme="orbital"] .app .chartHeadActions{justify-content:flex-start;margin-top:12px}
+ html[data-theme="orbital"] .app .chartTouch{min-height:265px;padding:8px 2px!important}
+ html[data-theme="orbital"] .app .mobileAnalyticsActions button{font-size:10px!important;padding:0 7px!important}
+ html[data-theme="orbital"] .app .mobileMoreGroup{grid-template-columns:1fr 1fr}
+ html[data-theme="orbital"] .app .mobileMoreHeader strong{font-size:25px!important}
+ html[data-theme="orbital"] .app .td-chart-wrap{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme="orbital"] .app .mobileMore.open{animation:none!important}
+}
