@@ -19,6 +19,7 @@ import "./hub-experience.css";
 import "./osrshub-redesign.css";
 import "./orbital-interface.css";
 import "./watched-interface.css";
+import "./osrshub-full-rebuild.css";
 import { simulateHistoricalStrategy, compareHistoricalStrategies } from "./backtest.js";
 import { buildRadarRows, radarMetricLabel } from "./market-radar.js";
 
