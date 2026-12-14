@@ -35,7 +35,6 @@ html[data-theme="orbital"]{
   --hub-accent-2:var(--oh-amber-bright);
   --hub-green:var(--oh-green);
   --hub-red:var(--oh-red);
-  --oh-bg:var(--oh-bg);
 }
 html,body,#root{min-height:100%;background:var(--oh-bg)!important;color:var(--oh-text)!important}
 html{scroll-behavior:smooth}
