@@ -107,3 +107,5 @@ Replaced the earlier corner-bracket-heavy Orbital treatment with a more substant
 
 ### Validation still required
 This commit has not yet been built or visually checked in a browser. Verify the package install, `npm test`, `npm run build`, all page families, chart interactions, movable/resizable columns, filter persistence, mobile menu opening/closing and iPhone safe-area behaviour before merging or deploying.
+
+- Follow-up polish: the mobile dock labels the fifth destination **Menu**, anchors the active marker to its own tab, and removes the legacy alternate chart-colour palette so the orange/white chart identity stays consistent.
