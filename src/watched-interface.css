@@ -894,3 +894,27 @@ html[data-theme="orbital"] .app .marketPulse .pulseMeter em:after{content:"";pos
  html[data-theme="orbital"] .app .commandDeckTickerItem{animation:none!important}
  html[data-theme="orbital"] .app .chartTouch .recharts-line-curve,html[data-theme="orbital"] .app .chartTouch .recharts-active-dot circle{filter:none!important}
 }
+
+
+/* Phase SIGNAL: shared motion language and premium interaction states */
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme="orbital"] .app main>section{animation:orbitalWorkspaceEnter .42s cubic-bezier(.2,.75,.25,1) both}
+ html[data-theme="orbital"] .app .marketWorkspace .marketCard,html[data-theme="orbital"] .app .marketWorkspace .analysisCard,html[data-theme="orbital"] .app .marketWorkspace .toolCard,html[data-theme="orbital"] .app .commandDeckGrid>article{transition:transform .22s cubic-bezier(.2,.75,.25,1),border-color .22s,box-shadow .22s}
+ html[data-theme="orbital"] .app .marketWorkspace .marketCard:hover,html[data-theme="orbital"] .app .marketWorkspace .analysisCard:hover,html[data-theme="orbital"] .app .marketWorkspace .toolCard:hover{transform:translateY(-2px);border-color:#755334;box-shadow:0 12px 32px #0005}
+ html[data-theme="orbital"] .app button:not(:disabled){transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s}
+ html[data-theme="orbital"] .app .commandDeckActionGrid button:active,html[data-theme="orbital"] .app .commandDeckTickerItem:active{transform:scale(.985)}
+ html[data-theme="orbital"] .app .mobileNav>button.active:after{animation:navSignalIn .28s ease-out both}
+}
+html[data-theme="orbital"] .app .chartOptionsMenu{border-color:#59422d!important;box-shadow:0 22px 58px #000b,0 0 30px #ff922b0b!important}
+html[data-theme="orbital"] .app .chartOptionsMenu>strong{color:#ffb36c!important}
+html[data-theme="orbital"] .app .chartTouch .recharts-cartesian-grid line{stroke:#33383a!important;stroke-dasharray:2 6}
+html[data-theme="orbital"] .app .chartTouch .recharts-tooltip-cursor{stroke:#d18a49!important;stroke-dasharray:4 4;stroke-width:1}
+html[data-theme="orbital"] .app .chartTimeReadout{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid #3b332b;border-radius:7px;background:#111414;color:#999188;font:9px var(--ember-mono)}
+html[data-theme="orbital"] .app .chartTimeReadout strong{color:#f3eee6;font-weight:500}
+html[data-theme="orbital"] .app .commandDeckTickerItem:focus-visible,html[data-theme="orbital"] .app .commandDeckActionGrid button:focus-visible,html[data-theme="orbital"] .app .chartProControls :focus-visible{outline:2px solid #ff9b47;outline-offset:3px}
+@keyframes orbitalWorkspaceEnter{from{opacity:.72;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes navSignalIn{from{transform:scaleX(.2);opacity:0}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme="orbital"] .app main>section{animation:none!important}
+ html[data-theme="orbital"] .app button:not(:disabled){transition:none!important}
+}
