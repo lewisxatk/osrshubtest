@@ -1,111 +1,90 @@
-# OSRS Hub Orbital Interface — change log
+# OSRS Hub — Ember interface change log
 
-This document tracks the visual-system work on the isolated test build.
+This log tracks the redesign on the isolated OSRS Hub test repository. It records implementation and validation separately: a source change is not considered complete until it has been built and visually checked.
 
 ## Target
 
 - Repository: `lewisxatk/osrshubtest`
-- Branch: `livery/watched-earth-v1`
-- Pull request: [#15 — Apply Watched.earth-inspired Orbital Interface](https://github.com/lewisxatk/osrshubtest/pull/15)
-- Scope: test branch only; no production deployment.
+- Current branch: `livery/ember-redesign-rebased`
+- Current pull request: [#17 — Redesign OSRS Hub with Ember UI and mobile navigation](https://github.com/lewisxatk/osrshubtest/pull/17)
+- Previous work: [PR #15](https://github.com/lewisxatk/osrshubtest/pull/15), now closed. Its source changes were carried forward; no redesign work was intentionally discarded.
+- Deployment: no production deployment. This remains a proposed test-site change.
 
-## Design system
+## Current visual direction — Ember
 
-- One theme: Orbital Interface.
-- Near-black canvas, charcoal surfaces, warm off-white text, restrained amber targeting accent.
-- Martian Mono for instrumentation and data labels; Instrument Sans for interface copy; Instrument Serif for occasional editorial emphasis.
-- Square panels and controls, fine technical borders, clipped corner marks, crosshair cues and subtle grid texture.
-- Consistent semantic colours for positive, negative and warning states.
-- Responsive rules for narrow iPhone layouts and wide desktop workspaces.
-- Reduced-motion support.
+- One consistent near-black / charcoal interface with warm-white text and restrained ember-orange accents.
+- Space Grotesk for interface and display text; IBM Plex Mono for instrumentation and data.
+- Consistent treatment for surfaces, filters, inputs, cards, tables, dialogs, buttons and chart controls.
+- Clean single-border components; the earlier heavy multi-corner decoration is removed from buttons and cards.
+- Orange/white market chart palette and dark chart surfaces.
+- No Earth or globe imagery.
+- Responsive mobile navigation and safe-area spacing.
 
 ## Coverage
 
-The global layer is designed to unify the Market, Trading Terminal, Screener, Analysis, Watchlists, Alerts, Finance, Dashboard, Account Studio, Combat Studio, Quest Pathway, Levelling, OSRS Brain, Money Makers, Recipes, High Alcher and Tools & Utilities. It also covers shared navigation, search, dropdowns, command palette, popovers, dialogs, drawers, forms, tables, chart tooltips, loading and empty states.
+The global CSS layer targets shared UI and legacy workspaces, including Market, Trading Terminal, Screener, Analysis, Watchlists, Alerts, Finance, Dashboard, Account Studio, Combat Studio, Quest Pathway, Levelling, OSRS Brain, Money Makers, Recipes, High Alcher and Tools & Utilities. It also styles shared navigation, search, dropdowns, command palette, popovers, dialogs, drawers, forms, tables, chart tooltips, loading and empty states.
 
-## Motion added
+Coverage is based on selectors and shared tokens. It is not a claim that every individual page has passed visual QA.
 
-All motion is native CSS; no paid service, API key, hosted animation asset or new runtime dependency is required.
+## Motion and dependencies
 
-- Ambient scan sweep across the page.
-- Slow abstract radar sweep and rotating reticle in the command-centre hero (no Earth/globe imagery).
-- Restrained live-status pulse.
-- Page entrance and staggered data/list arrival.
-- Button border signal on hover.
-- Existing market price flash feedback retained.
-- Reduced-motion preferences disable non-essential motion.
+- Anime.js 5.0.1 (MIT) animates item price-history SVG line paths when chart/range data changes.
+- The animation respects `prefers-reduced-motion` and cancels active runs during cleanup.
+- CSS provides restrained navigation transitions and interface micro-interactions.
+- No paid animation service, API key or hosted animation asset is required.
 
-## Free animation research
+Free options researched: Motion (MIT), Anime.js (MIT), AutoAnimate (MIT), GSAP (free for permitted commercial use under its Standard No Charge licence, not MIT), and native CSS keyframes. Anime.js is the only new runtime animation dependency in this implementation.
 
-- Motion: MIT, good React layout/gesture and presence transitions.
-- Anime.js: MIT, useful for timeline and SVG/data-point choreography.
-- AutoAnimate: MIT, useful for list and filter changes.
-- GSAP: free for permitted commercial use under the GSAP Standard No Charge licence; not MIT/open source.
-- CSS keyframes: zero dependency and the preferred option for ambient HUD effects.
+## Implementation log
 
-The current implementation deliberately uses CSS only. Motion/Anime.js/AutoAnimate remain optional future tools, not installed dependencies.
+### Earlier Orbital passes
+- Established the first global dark theme, type system, technical borders and workspace token aliases.
+- Added initial loading, empty-state, form, modal, table and chart overrides.
+- Added reduced-motion handling and restrained CSS motion.
+- Those initial passes were subsequently refined into the current Ember direction below.
 
-## Update log
+### 2026-12-14 — Ember redesign
+- Reworked the global palette and typography to Ember: near-black surfaces, warm-white text, orange accent, Space Grotesk and IBM Plex Mono.
+- Added broad overrides for legacy workspace panels, filters, forms, dialogs, tables and chart surfaces.
+- Replaced the mobile More popover with a full-screen grouped workspace menu.
+- Added a five-destination floating mobile dock, close control, larger touch targets and safe-area spacing.
+- Added Anime.js chart-line reveal and reduced-motion cleanup.
+- Reworked chart axes, grid, tooltip, range controls and chart palette.
+- Preserved existing market calculations, data contracts, filters, search, chart ranges, zoom/drag, comparison, alerts, watchlists and table interactions.
 
-### Pass 1 — Core visual identity
-- Added `src/watched-interface.css`.
-- Loaded the three typefaces and updated the test boot screen.
-- Set the Orbital theme at startup and removed the theme selector from the visible header.
-- Applied the first global surfaces, corner brackets, typography, nav and Trading Terminal treatment.
+### 2026-12-14 — Rebase and conflict recovery
+- PR #15 was found closed and its branch had diverged from the current `main`.
+- Created `livery/ember-redesign-rebased` from the latest `main`.
+- Carried forward the five changed implementation/documentation files while retaining the current-main `src/orbital-interface.css` and current-main baseline.
+- Verified the new branch is directly ahead of `main` with zero commits behind and no file-level merge conflict reported by GitHub.
+- Opened PR #17 so the rebased work can be reviewed independently.
 
-### Pass 2 — Workspace consistency
-- Added shared dark token aliases for legacy `--surface`, `--panel`, `--hub-*`, `--oh-*`, Trading Terminal, Combat Studio, Quest Pathway and Loadout variables.
-- Added overrides for older light-theme card, form, modal, filter, empty-state and loading-state styles.
-- Harmonised Combat Studio and Trading Terminal accents with the same amber/green/red semantic palette.
-- Kept OSRS item icons, badges, charts and underlying app interactions intact.
+## Files carried forward
 
-### Pass 3 — Motion and details
-- Added subtle native button hover signalling, data/list entrance motion, radar sweep and reticle movement.
-- Added corner coordinate marks to chart/table surfaces.
-- Added `prefers-reduced-motion` handling.
-- Corrected the radar reticle's responsive CSS dimensions.
+- `src/watched-interface.css` — Ember tokens, component/workspace overrides, chart styling and mobile navigation.
+- `src/main.jsx` — Anime.js chart reveal, chart palette and mobile menu behaviour.
+- `package.json` — Anime.js dependency.
+- `index.html` — typography, CSP and startup theme.
+- `docs/ORBITAL-INTERFACE-CHANGELOG.md` — this implementation and QA log.
+
+The existing `src/orbital-interface.css` from current `main` is retained as well.
 
 ## Validation status
 
-- GitHub source writes succeeded on the isolated feature branch.
-- CSS brace/parenthesis and key HTML/CSP checks have been performed.
-- GitHub Actions has not yet returned a workflow run for the branch/PR.
-- A local install/build could not be run in this environment because outbound GitHub access was unavailable.
-- Therefore, this is not yet marked as runtime-verified or deployed. Visual inspection at desktop and iPhone widths remains outstanding.
-
-## Next QA checklist
-
-- [ ] Run `npm test`.
+- [x] Rebased on latest `main`.
+- [x] GitHub comparison reports branch directly ahead of main, with no divergence.
+- [x] PR #17 is open and GitHub currently reports it mergeable.
+- [ ] Install dependencies and run `npm test`.
 - [ ] Run `npm run build`.
-- [ ] Check every workspace at desktop width.
-- [ ] Check every workspace at iPhone width.
-- [ ] Check every modal, popover, dropdown and command palette.
-- [ ] Check no white surfaces, blank panels or unreadable contrast remain.
+- [ ] Browser QA on desktop and iPhone.
+- [ ] Inspect every workspace for pale/white surfaces, blank panels and contrast issues.
+- [ ] Check modals, popovers, dropdowns, command palette and navigation.
 - [ ] Check loading, empty, error and success states.
-- [ ] Check charts, tables, item icons and OSRS badges remain legible.
+- [ ] Check charts, tables, item icons and OSRS badges.
+- [ ] Check draggable/resizable columns, chart zoom/drag, filters and saved state.
 - [ ] Check reduced-motion behaviour.
-- [ ] Deploy only to the isolated test Worker after validation.
+- [ ] Deploy to the isolated test Worker only after validation.
 
+## Current status
 
-## 2026-12-14 — Ember redesign and mobile navigation
-
-### Direction
-Replaced the earlier corner-bracket-heavy Orbital treatment with a more substantial Ember interface direction: near-black surfaces, strong orange accents, warm white typography, Space Grotesk display/UI type and IBM Plex Mono instrumentation. The prior multi-corner background graphics are explicitly removed from buttons and card surfaces in the final override layer.
-
-### Implementation changes
-- Added Anime.js 5.0.1 (MIT) as a runtime dependency; the item price-history SVG line paths now draw in with a short stagger when the selected range, chart mode or data count changes. The effect respects `prefers-reduced-motion` and cancels active runs on cleanup.
-- Rebuilt the mobile navigation as a floating five-destination dock with a full-screen, grouped workspace menu for the deeper tool hierarchy. Added a labelled close control, larger touch targets, safe-area spacing and a dedicated orange active state.
-- Reworked chart surfaces, axes, grid, tooltip, range controls and item-action controls to use the Ember materials. Replaced the pale chart canvas and filter surfaces with dark panels and restrained orange signal styling.
-- Added broad legacy workspace overrides for filter/search panels, tables, cards, dialogs, Trading Terminal, Combat Studio, Quest Pathway, Loadout, High Alcher, account and utility surfaces.
-- Preserved the existing filter/search/table/chart interactions and the existing desktop navigation/layout.
-
-### Files changed
-- `src/watched-interface.css`
-- `src/main.jsx`
-- `package.json`
-- `index.html`
-
-### Validation still required
-This commit has not yet been built or visually checked in a browser. Verify the package install, `npm test`, `npm run build`, all page families, chart interactions, movable/resizable columns, filter persistence, mobile menu opening/closing and iPhone safe-area behaviour before merging or deploying.
-
-- Follow-up polish: the mobile dock labels the fifth destination **Menu**, anchors the active marker to its own tab, and removes the legacy alternate chart-colour palette so the orange/white chart identity stays consistent.
+The merge-conflict problem is resolved on the replacement branch. The redesign is **not yet merged or deployed**, and build/browser QA is still outstanding. Do not describe the live test site as updated until a deployment has actually completed.
